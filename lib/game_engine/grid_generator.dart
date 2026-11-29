@@ -30,7 +30,7 @@ class GridGenerator {
       ..sort((a, b) => b.length.compareTo(a.length));
 
     // Try generating with backtracking / retry limit
-    for (int attempt = 0; attempt < 100; attempt++) {
+    for (int attempt = 0; attempt < 300; attempt++) {
       final grid = List.generate(rows, (_) => List.filled(cols, ''));
       final placements = <WordPlacement>[];
       bool allPlaced = true;
@@ -80,7 +80,7 @@ class GridGenerator {
       final rawWord = sortedWords[i].toUpperCase().replaceAll(' ', '');
       final r = i % rows;
       final maxStart = max(0, cols - rawWord.length);
-      final c = min(maxStart, 0);
+      final c = (maxStart > 0) ? (maxStart ~/ 2) : 0;
 
       final cells = <CellPosition>[];
       for (int k = 0; k < rawWord.length && (c + k) < cols; k++) {

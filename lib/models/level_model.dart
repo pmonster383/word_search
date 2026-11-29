@@ -279,17 +279,20 @@ class LevelData {
       final categoryIndex = (lvlId - 25) % _categoryBanks.length;
       final bank = _categoryBanks[categoryIndex];
 
+      final gridSize = (lvlId > 250) ? 8 : 7;
+
       // Deterministically pick 5 to 6 words based on levelId
       final random = Random(lvlId * 10007 + 73);
       final shuffledWords = List<String>.from(bank.words)..shuffle(random);
       final wordCount = (lvlId > 150) ? 6 : 5;
-      final selectedWords = shuffledWords.take(wordCount).toList();
+
+      // Strictly guarantee that all selected words have at most 7 letters
+      final validWords = shuffledWords.where((w) => w.length <= 7 && w.length <= gridSize).toList();
+      final selectedWords = validWords.take(wordCount).toList();
 
       // Covered word on every 5th or 6th level
       final isMysteryLevel = (lvlId % 6 == 0 || lvlId % 6 == 5);
       final coveredWord = isMysteryLevel ? selectedWords.first : null;
-
-      final gridSize = (lvlId > 250) ? 8 : 7;
 
       list.add(LevelModel(
         id: lvlId,
@@ -317,43 +320,43 @@ class LevelData {
     _CategoryBank('SPRING GARDEN', ['TULIP', 'DAISY', 'LILY', 'BLOSSOM', 'VIOLET', 'PETAL', 'SPROUT', 'BLOOM']),
     _CategoryBank('SUMMER BREEZE', ['SUNNY', 'BEACH', 'LEMON', 'ISLAND', 'SHADOW', 'MEADOW', 'PICNIC', 'WARM']),
     _CategoryBank('AUTUMN HARVEST', ['APPLE', 'PUMPKIN', 'ACORN', 'MAPLE', 'WALNUT', 'BARN', 'WHEAT', 'CIDER']),
-    _CategoryBank('COFFEE SHOP', ['MOCHA', 'LATTE', 'ESPRESSO', 'BEAN', 'ROAST', 'CREAM', 'AROMA', 'SUGAR']),
-    _CategoryBank('FRESH BAKERY', ['BREAD', 'BAGEL', 'CROISSANT', 'COOKIE', 'MUFFIN', 'PASTRY', 'CRUST', 'DOUGH']),
+    _CategoryBank('COFFEE SHOP', ['MOCHA', 'LATTE', 'BREW', 'BEAN', 'ROAST', 'CREAM', 'AROMA', 'SUGAR']),
+    _CategoryBank('FRESH BAKERY', ['BREAD', 'BAGEL', 'CAKE', 'COOKIE', 'MUFFIN', 'PASTRY', 'CRUST', 'DOUGH']),
     _CategoryBank('ITALIAN CUISINE', ['PASTA', 'PIZZA', 'RISOTTO', 'BASIL', 'TOMATO', 'GARLIC', 'OLIVE', 'CHEESE']),
-    _CategoryBank('EXOTIC SPICES', ['PEPPER', 'SAFFRON', 'GINGER', 'CINNAMON', 'NUTMEG', 'CLOVE', 'VANILLA', 'CURRY']),
+    _CategoryBank('EXOTIC SPICES', ['PEPPER', 'SAFFRON', 'GINGER', 'CUMIN', 'NUTMEG', 'CLOVE', 'VANILLA', 'CURRY']),
     _CategoryBank('FRUITS & BERRIES', ['MANGO', 'CHERRY', 'PAPAYA', 'BERRY', 'ORANGE', 'MELON', 'PEACH', 'GRAPE']),
     _CategoryBank('VEGGIE GARDEN', ['CARROT', 'RADISH', 'POTATO', 'PEPPER', 'ONION', 'SPINACH', 'TOMATO', 'CELERY']),
     _CategoryBank('MUSIC & SOUND', ['GUITAR', 'PIANO', 'VIOLIN', 'FLUTE', 'DRUM', 'CELLO', 'HARP', 'TRUMPET']),
     _CategoryBank('PAINTING & ART', ['CANVAS', 'EASEL', 'BRUSH', 'PALETTE', 'COLOR', 'SKETCH', 'MURAL', 'STUDIO']),
     _CategoryBank('ANCIENT CASTLE', ['TOWER', 'KNIGHT', 'THRONE', 'SHIELD', 'SWORD', 'BANNER', 'ARMOR', 'CASTLE']),
-    _CategoryBank('PIRATE HAVEN', ['ANCHOR', 'TREASURE', 'SAILOR', 'COMPASS', 'ISLAND', 'PARROT', 'CANNON', 'MAP']),
+    _CategoryBank('PIRATE HAVEN', ['ANCHOR', 'CHEST', 'SAILOR', 'COMPASS', 'ISLAND', 'PARROT', 'CANNON', 'MAP']),
     _CategoryBank('MYTH & LEGEND', ['DRAGON', 'PHOENIX', 'GRIFFIN', 'HYDRA', 'TITAN', 'SPHINX', 'WIZARD', 'MYTH']),
-    _CategoryBank('PRECIOUS GEMS', ['RUBY', 'DIAMOND', 'EMERALD', 'SAPPHIRE', 'TOPAZ', 'OPAL', 'GARNET', 'PEARL']),
+    _CategoryBank('PRECIOUS GEMS', ['RUBY', 'DIAMOND', 'EMERALD', 'JEWEL', 'TOPAZ', 'OPAL', 'GARNET', 'PEARL']),
     _CategoryBank('ANCIENT EGYPT', ['PHARAOH', 'PYRAMID', 'NILE', 'SPHINX', 'TOMB', 'SCARAB', 'SAND', 'TEMPLE']),
     _CategoryBank('SPEED & ENGINES', ['TURBO', 'MOTOR', 'PISTON', 'CLUTCH', 'WHEEL', 'BRAKE', 'ENGINE', 'SPEED']),
     _CategoryBank('AVIATION', ['PILOT', 'GLIDER', 'BOEING', 'RADAR', 'RUNWAY', 'HANGAR', 'FLIGHT', 'WINGS']),
     _CategoryBank('TRAIN JOURNEY', ['RAILWAY', 'ENGINE', 'CABOOSE', 'TUNNEL', 'STATION', 'TRACK', 'SIGNAL', 'WHISTLE']),
-    _CategoryBank('SAILING SEAS', ['SCHOONER', 'FRIGATE', 'RUDDER', 'MAST', 'VOYAGE', 'CAPTAIN', 'OCEAN', 'HELM']),
-    _CategoryBank('IN SCIENCE LAB', ['ATOM', 'PROTON', 'LASER', 'MICROSCOPE', 'BEAKER', 'OPTICS', 'RADAR', 'CELL']),
+    _CategoryBank('SAILING SEAS', ['YACHT', 'FRIGATE', 'RUDDER', 'MAST', 'VOYAGE', 'CAPTAIN', 'OCEAN', 'HELM']),
+    _CategoryBank('IN SCIENCE LAB', ['ATOM', 'PROTON', 'LASER', 'FLASK', 'BEAKER', 'OPTICS', 'RADAR', 'CELL']),
     _CategoryBank('ARCHITECTURE', ['ARCH', 'COLUMN', 'DOME', 'FACADE', 'PILLAR', 'BRIDGE', 'TOWER', 'PLAZA']),
     _CategoryBank('CITY LIFE', ['METRO', 'AVENUE', 'STREET', 'TRAFFIC', 'SUBWAY', 'PARK', 'SQUARE', 'LIGHTS']),
     _CategoryBank('OUTDOOR SPORTS', ['TENNIS', 'SOCCER', 'HOCKEY', 'RUGBY', 'CRICKET', 'GOLF', 'BOXING', 'ROWING']),
-    _CategoryBank('CAMPING NIGHT', ['TENT', 'LANTERN', 'COMPASS', 'CANTEEN', 'FIRE', 'CABIN', 'FLASHLIGHT', 'TRAIL']),
-    _CategoryBank('BEDROOM COMFORTS', ['PILLOW', 'QUILT', 'MIRROR', 'LAMP', 'CARPET', 'WARDROBE', 'ALARM', 'DREAM']),
+    _CategoryBank('CAMPING NIGHT', ['TENT', 'LANTERN', 'COMPASS', 'CANTEEN', 'FIRE', 'CABIN', 'TORCH', 'TRAIL']),
+    _CategoryBank('BEDROOM COMFORTS', ['PILLOW', 'QUILT', 'MIRROR', 'LAMP', 'CARPET', 'BLANKET', 'ALARM', 'DREAM']),
     _CategoryBank('KITCHEN TOOLS', ['KETTLE', 'PAN', 'TOASTER', 'BLENDER', 'SPOON', 'WHISK', 'KNIFE', 'GRATER']),
-    _CategoryBank('FARMYARD', ['ROOSTER', 'HORSE', 'SHEEP', 'TRACTOR', 'HAYSTACK', 'BARN', 'GOAT', 'DUCK']),
+    _CategoryBank('FARMYARD', ['ROOSTER', 'HORSE', 'SHEEP', 'TRACTOR', 'FENCE', 'BARN', 'GOAT', 'DUCK']),
     _CategoryBank('VOLCANO ISLAND', ['LAVA', 'CRATER', 'MAGMA', 'ASHES', 'BASALT', 'SMOKE', 'ISLAND', 'VENT']),
-    _CategoryBank('SNOWY SUMMITS', ['AVALANCHE', 'SKIING', 'GLACIER', 'BLIZZARD', 'PEAK', 'GOGGLES', 'PARKA', 'SLED']),
+    _CategoryBank('SNOWY SUMMITS', ['FROST', 'SKIING', 'GLACIER', 'SLOPE', 'PEAK', 'GOGGLES', 'PARKA', 'SLED']),
     _CategoryBank('MEDIEVAL QUEST', ['ARCHER', 'SPEAR', 'HELMET', 'CASTLE', 'VALOR', 'HERO', 'CROWN', 'CHALICE']),
     _CategoryBank('MAGIC SPELLS', ['POTION', 'WAND', 'CRYSTAL', 'AMULET', 'CHARM', 'MYSTIC', 'SCROLL', 'SPELL']),
-    _CategoryBank('WEATHER WONDERS', ['THUNDER', 'LIGHTNING', 'CYCLONE', 'BREEZE', 'RAINBOW', 'DRIZZLE', 'STORM', 'MIST']),
-    _CategoryBank('TROPICAL FRUITS', ['GUAVA', 'COCONUT', 'BANANA', 'MANGO', 'FIG', 'KIWI', 'PINEAPPLE', 'LIME']),
-    _CategoryBank('DEEP OCEAN LIFE', ['OCTOPUS', 'JELLYFISH', 'LOBSTER', 'MANTA', 'STARFISH', 'CORAL', 'EEL', 'SHRIMP']),
+    _CategoryBank('WEATHER WONDERS', ['THUNDER', 'CLOUD', 'CYCLONE', 'BREEZE', 'RAINBOW', 'DRIZZLE', 'STORM', 'MIST']),
+    _CategoryBank('TROPICAL FRUITS', ['GUAVA', 'COCONUT', 'BANANA', 'MANGO', 'FIG', 'KIWI', 'PAPAYA', 'LIME']),
+    _CategoryBank('DEEP OCEAN LIFE', ['OCTOPUS', 'SQUID', 'LOBSTER', 'MANTA', 'CRAB', 'CORAL', 'EEL', 'SHRIMP']),
     _CategoryBank('SEWING & FABRIC', ['NEEDLE', 'THREAD', 'COTTON', 'SILK', 'VELVET', 'WOOL', 'BUTTON', 'STITCH']),
-    _CategoryBank('CLASSROOM', ['PENCIL', 'RULER', 'ERASER', 'DESK', 'GLOBE', 'CHALK', 'BOARD', 'NOTEBOOK']),
-    _CategoryBank('EMOTIONS & JOY', ['HAPPINESS', 'DELIGHT', 'LAUGHTER', 'SMILE', 'CHEER', 'HOPE', 'PEACE', 'WARMTH']),
-    _CategoryBank('PET FRIENDS', ['PUPPY', 'KITTEN', 'HAMSTER', 'RABBIT', 'PARROT', 'TURTLE', 'FERRET', 'GOLDFISH']),
-    _CategoryBank('NIGHT SKY', ['METEOR', 'AURORA', 'ORBIT', 'SATELLITE', 'PLANET', 'SOLAR', 'COSMOS', 'GALAXY']),
+    _CategoryBank('CLASSROOM', ['PENCIL', 'RULER', 'ERASER', 'DESK', 'GLOBE', 'CHALK', 'BOARD', 'PAPER']),
+    _CategoryBank('EMOTIONS & JOY', ['JOY', 'DELIGHT', 'BLISS', 'SMILE', 'CHEER', 'HOPE', 'PEACE', 'WARMTH']),
+    _CategoryBank('PET FRIENDS', ['PUPPY', 'KITTEN', 'HAMSTER', 'RABBIT', 'PARROT', 'TURTLE', 'FERRET', 'BIRD']),
+    _CategoryBank('NIGHT SKY', ['METEOR', 'AURORA', 'ORBIT', 'COMET', 'PLANET', 'SOLAR', 'COSMOS', 'GALAXY']),
     _CategoryBank('TREASURE HUNT', ['JEWEL', 'CHEST', 'GOLD', 'RUBY', 'SILVER', 'COINS', 'DIAMOND', 'RELIC']),
   ];
 }
